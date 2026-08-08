@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PT Surabaya Shipping & Logistics | Trucking Rate Calculator</title>
+  <style>
+    /* ==========================================
+       1. RESET & BASE STYLES
+       ========================================== */
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+    }
+
+    body { 
+      background: #f4f6f8; 
+      color: #1a1a1a; 
+      padding: 24px; 
+    }
+
+    .app { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+
+    /* ==========================================
+       2. HEADER & BRANDING (Black & Dark Charcoal)
+       ========================================== */
+    header { 
+      background: #18181b; 
+      color: #ffffff; 
+      padding: 20px 24px; 
+      border-radius: 8px; 
+      margin-bottom: 20px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      border-bottom: 4px solid #3f3f46; 
+    }
+
+    .brand h1 { 
+      font-size: 24px; 
+      font-weight: 700;
+    }
+
+    .tagline { 
+      font-size: 14px; 
+      color: #a1a1aa; 
+      margin-top: 2px; 
+    }
+
+    .lead { 
+      font-size: 12px; 
+      color: #71717a; 
+      margin-top: 5px; 
+    }
+
+    .chip { 
+      background: #27272a; 
+      color: #ffffff;
+      padding: 6px 16px; 
+      border-radius: 20px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border: 1px solid #3f3f46;
+    }
+
+    /* ==========================================
+       3. LAYOUT GRID
+       ========================================== */
+    .grid { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 20px; 
+    }
+
+    @media (max-width: 768px) { 
+      .grid { 
+        grid-template-columns: 1fr; 
+      } 
+    }
+
+    /* ==========================================
+       4. CARDS & FORMS
+       ========================================== */
+    .card { 
+      background: #ffffff; 
+      padding: 20px; 
+      border-radius: 8px; 
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04); 
+      border: 1px solid #e4e4e7;
+      margin-bottom: 20px; 
+    }
+
+    h2, h3 { 
+      color: #09090b; 
+      margin-bottom: 15px; 
+      font-weight: 700;
+    }
+
+    p.small { 
+      font-size: 13px; 
+      color: #71717a; 
+      margin-bottom: 15px; 
+    }
+
+    .row { 
+      display: flex; 
+      gap: 15px; 
+      margin-bottom: 10px; 
+    }
+
+    .col { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+    }
+
+    label { 
+      font-size: 12px; 
+      font-weight: bold; 
+      margin-bottom: 5px; 
+      color: #27272a; 
+    }
+
+    select, input { 
+      padding: 10px; 
+      border: 1px solid #d4d4d8; 
+      border-radius: 6px; 
+      font-size: 14px; 
+      background: #ffffff; 
+      color: #09090b;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: #18181b; 
+      box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.08);
+    }
+
+    select:disabled {
+      background: #f4f4f5;
+      color: #71717a;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================
+       5. BUTTONS (Monochrome)
+       ========================================== */
+    button { 
+      padding: 12px 20px; 
+      background: #18181b; 
+      color: #ffffff; 
+      border: 1px solid #18181b; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-weight: bold; 
+      transition: background 0.2s, border-color 0.2s; 
+    }
+
+    button:hover { 
+      background: #27272a; 
+      border-color: #27272a;
+    }
+
+    button.secondary { 
+      background: #f4f4f5; 
+      color: #27272a; 
+      border: 1px solid #e4e4e7; 
+    }
+
+    button.secondary:hover { 
+      background: #e4e4e7; 
+      color: #09090b;
+    }
+
+    .controls { 
+      justify-content: flex-start; 
+    }
+
+    /* ==========================================
+       6. BREAKDOWN & RESULTS
+       ========================================== */
+    .breakdown .line { 
+      display: flex; 
+      justify-content: space-between; 
+      padding: 8px 0; 
+      border-bottom: 1px dashed #e4e4e7; 
+      font-size: 14px; 
+    }
+
+    .breakdown .total { 
+      border-top: 2px solid #18181b; 
+      font-weight: bold; 
+      font-size: 18px; 
+      margin-top: 15px; 
+      border-bottom: none; 
+      color: #09090b; 
+      padding-top: 10px; 
+    }
+
+    .muted { 
+      color: #71717a; 
+    }
+
+    /* ==========================================
+       7. SIDEBAR INFO & FOOTER
+       ========================================== */
+    .info-box { 
+      background: #fafafa; 
+      border: 1px solid #e4e4e7;
+      border-left: 4px solid #18181b; 
+      padding: 15px; 
+      border-radius: 4px; 
+      font-size: 13px; 
+      line-height: 1.6; 
+    }
+
+    .info-box ul { 
+      margin-left: 20px; 
+      margin-top: 8px; 
+    }
+
+    .info-box li { 
+      margin-bottom: 6px; 
+      list-style-type: square; 
+      color: #3f3f46; 
+    }
+
+    .footer { 
+      text-align: center; 
+      margin-top: 30px; 
+      font-size: 12px; 
+      color: #a1a1aa; 
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div>
+        <h1>PT Surabaya Shipping & Logistics</h1>
+        <div class="tagline">Reliable Shipping, Trusted Logistics</div>
+        <p class="lead">Trucking Freight Price Checker (2026)</p>
+      </div>
+    </div>
+    <div class="chip" id="routeChip">Surabaya → Aloha Sidoarjo</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Rate Calculator</h2>
+      <p class="small">
+        Select your destination area, container unit specification, and quantity to calculate the official trucking freight charges.
+      </p>
+
+      <div class="row">
+        <div class="col">
+          <label>Origin</label>
+          <select id="from" disabled>
+            <option value="surabaya" selected>Tanjung Perak / Surabaya Base</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Destination Area</label>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <div class="col">
+          <label>Container Type</label>
+          <select id="containerType">
+            <option value="cont20" selected>20' Container</option>
+            <option value="cont40">40' Container</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Quantity (Units)</label>
+          <input id="quantity" type="number" min="1" max="50" value="1">
+        </div>
+      </div>
+
+      <div class="row controls" style="margin-top:25px">
+        <button id="estimateBtn" style="flex: 2;">Calculate Price</button>
+        <button id="reset" class="secondary" style="flex: 1;">Reset</button>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h3>Price Result</h3>
+        <div class="estimate" id="estimateArea">
+          <div class="breakdown" id="breakdown">
+            <div class="line">
+              <div class="muted">Destination Area</div>
+              <div id="destVal">Aloha Sidoarjo</div>
+            </div>
+            <div class="line">
+              <div class="muted">Container Specification</div>
+              <div id="specVal">1 x 20' Container</div>
+            </div>
+            <div class="line">
+              <div class="muted">Base Rate per Unit</div>
+              <div id="unitRateVal">-</div>
+            </div>
+            <div class="line total">
+              <div>Total Freight Price</div>
+              <div id="totalVal">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box" id="countryNotesBox">
+        <strong id="notesTitle" style="color: #09090b; font-size: 14px;">Operational Guidelines & Conditions:</strong>
+        <ul id="notesList">
+          <li>Rates shown represent door-to-door container trucking freight per unit.</li>
+          <li>Driver pocket money (*sangu sopir*) is excluded from this tariff breakdown.</li>
+          <li>Rates exclude port charges, storage, demurrage, and extra waiting time surcharges.</li>
+          <li>Cargo must comply with standard road weight axle limits.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    © 2026 PT Surabaya Shipping & Logistics. All Rights Reserved.
+  </footer>
+</div>
+
+<script>
+// ==========================================
+// 1. DATA MATRIX (EXTRACTED FROM DAFTAR HARGA TRUCKING 2026 EXCEL)
+// ==========================================
+const TRUCKING_PRICELIST = [
+  { id: "loc_1", name: "Aloha Sidoarjo", cont20: 900000, cont40: null },
+  { id: "loc_2", name: "Buduran", cont20: 900000, cont40: null },
+  { id: "loc_3", name: "Gedangan", cont20: 1150000, cont40: null },
+  { id: "loc_4", name: "Bambe Driyorejo Gresik (900k)", cont20: 1000000, cont40: null },
+  { id: "loc_5", name: "Sumput Driyorejo Gresik", cont20: 1150000, cont40: null },
+  { id: "loc_6", name: "Sedayu Gresik", cont20: 1500000, cont40: null },
+  { id: "loc_7", name: "Bangil Pasuruan", cont20: 1500000, cont40: null },
+  { id: "loc_8", name: "Betro Sedati", cont20: 1100000, cont40: null },
+  { id: "loc_9", name: "Benowo Gresik (950k)", cont20: 950000, cont40: null },
+  { id: "loc_10", name: "Pakal Benowo (1m)", cont20: 1000000, cont40: null },
+  { id: "loc_11", name: "Sukorejo Gresik (Komplek Maspion)", cont20: 1000000, cont40: null },
+  { id: "loc_12", name: "Beji Pasuruan", cont20: 1300000, cont40: null },
+  { id: "loc_13", name: "Blitar", cont20: 3500000, cont40: null },
+  { id: "loc_14", name: "Ponggok Blitar", cont20: 3700000, cont40: null },
+  { id: "loc_15", name: "Rejotangan", cont20: 4000000, cont40: null },
+  { id: "loc_16", name: "Kediri", cont20: 3400000, cont40: null },
+  { id: "loc_17", name: "Nganjuk", cont20: 2800000, cont40: null },
+  { id: "loc_18", name: "Lingkar Timur Sidoarjo", cont20: 1100000, cont40: null },
+  { id: "loc_19", name: "Sidoarjo Kota", cont20: 1300000, cont40: null },
+  { id: "loc_20", name: "Raya Tarik Mojokerto", cont20: 1500000, cont40: null },
+  { id: "loc_21", name: "Ngoro Mojokerto", cont20: 1400000, cont40: null },
+  { id: "loc_22", name: "PIER Pasuruan", cont20: 1400000, cont40: null },
+  { id: "loc_23", name: "Manyar Gresik", cont20: 1150000, cont40: null },
+  { id: "loc_24", name: "Pergudangan Karimun Manyar", cont20: 1100000, cont40: null },
+  { id: "loc_25", name: "Veteran Gresik", cont20: 1100000, cont40: null },
+  { id: "loc_26", name: "Darmo Sugondo Gresik", cont20: 1100000, cont40: null },
+  { id: "loc_27", name: "Ujung Pangkah Gresik", cont20: 1800000, cont40: null },
+  { id: "loc_28", name: "Sembayat Gresik", cont20: 1300000, cont40: null },
+  { id: "loc_29", name: "Bambe Driyorejo Gresik (1.2m)", cont20: 1200000, cont40: null },
+  { id: "loc_30", name: "Wringin Anom Gresik", cont20: 1150000, cont40: null },
+  { id: "loc_31", name: "Panceng Tuban", cont20: 1600000, cont40: null },
+  { id: "loc_32", name: "Margomulyo", cont20: 700000, cont40: null },
+  { id: "loc_33", name: "Gempol Pasuruan", cont20: 1300000, cont40: null },
+  { id: "loc_34", name: "Kletek", cont20: 900000, cont40: null },
+  { id: "loc_35", name: "Balongbendo", cont20: 1200000, cont40: null },
+  { id: "loc_36", name: "Kemiri Sewu", cont20: 1400000, cont40: null },
+  { id: "loc_37", name: "Gresik - TL", cont20: 900000, cont40: null },
+  { id: "loc_38", name: "Rungkut / Industri", cont20: 1200000, cont40: null },
+  { id: "loc_39", name: "Sedati Sidoarjo", cont20: 1100000, cont40: null },
+  { id: "loc_40", name: "Kalianak", cont20: 700000, cont40: null },
+  { id: "loc_41", name: "Tanjung Sari", cont20: 750000, cont40: null },
+  { id: "loc_42", name: "Wonoayu Sidoarjo", cont20: 1200000, cont40: null },
+  { id: "loc_43", name: "Mojosari Mojokerto", cont20: 1400000, cont40: null },
+  { id: "loc_44", name: "Mojowarno Jombang", cont20: 2100000, cont40: null },
+  { id: "loc_45", name: "Manukan", cont20: 850000, cont40: null },
+  { id: "loc_46", name: "Pulungan", cont20: 1500000, cont40: null },
+  { id: "loc_47", name: "Benowo Gresik (900k)", cont20: 900000, cont40: null },
+  { id: "loc_48", name: "Cerme Gresik", cont20: 1100000, cont40: null },
+  { id: "loc_49", name: "Kebomas Gresik", cont20: 900000, cont40: null },
+  { id: "loc_50", name: "Legundi", cont20: 1100000, cont40: null },
+  { id: "loc_51", name: "Osowilangun Gresik", cont20: 800000, cont40: null },
+  { id: "loc_52", name: "Romokalisari Gresik", cont20: 850000, cont40: null },
+  { id: "loc_53", name: "Mayjend Sungkono Gresik", cont20: 1100000, cont40: null },
+  { id: "loc_54", name: "Waru Gunung Gresik", cont20: 900000, cont40: null },
+  { id: "loc_55", name: "Menganti Gresik", cont20: 1000000, cont40: null },
+  { id: "loc_56", name: "Bypass Krian", cont20: 1100000, cont40: null },
+  { id: "loc_57", name: "Paserpan / Kejayan Pasuruan", cont20: 1800000, cont40: null },
+  { id: "loc_58", name: "Tongas Probolinggo", cont20: 2000000, cont40: null },
+  { id: "loc_59", name: "Probolinggo Kota", cont20: 2400000, cont40: null },
+  { id: "loc_60", name: "Purwosari Pasuruan", cont20: 1900000, cont40: null },
+  { id: "loc_61", name: "Lumajang", cont20: 3500000, cont40: null },
+  { id: "loc_62", name: "Prambon Sidoarjo", cont20: 1400000, cont40: null },
+  { id: "loc_63", name: "Kejayan Pasuruan", cont20: 1700000, cont40: null },
+  { id: "loc_64", name: "Mojokerto Kota", cont20: 1400000, cont40: null },
+  { id: "loc_65", name: "Rembang Pasuruan", cont20: 1400000, cont40: null },
+  { id: "loc_66", name: "Bondowoso", cont20: 4200000, cont40: null },
+  { id: "loc_67", name: "Situbondo", cont20: 4000000, cont40: null },
+  { id: "loc_68", name: "Krembung Pasuruan", cont20: 1150000, cont40: null },
+  { id: "loc_69", name: "Beji Pasuruan", cont20: 1300000, cont40: null },
+  { id: "loc_70", name: "Pasuruan Kota", cont20: 1600000, cont40: null },
+  { id: "loc_71", name: "Malang", cont20: 2700000, cont40: null },
+  { id: "loc_72", name: "Gunung Gangsir Pasuruan", cont20: 1200000, cont40: null },
+  { id: "loc_73", name: "Pasuruan KOTA", cont20: 1600000, cont40: null },
+  { id: "loc_74", name: "Kraton Psaruruan", cont20: 1400000, cont40: null },
+  { id: "loc_75", name: "Ngoro Mojokerto", cont20: 1400000, cont40: null },
+  { id: "loc_76", name: "Pungging Mojokerto", cont20: 1400000, cont40: null },
+  { id: "loc_77", name: "Sragen Jateng", cont20: 4500000, cont40: null },
+  { id: "loc_78", name: "Banyuwangi", cont20: 4800000, cont40: null },
+  { id: "loc_79", name: "Deket  Lamongan", cont20: 1500000, cont40: null },
+  { id: "loc_80", name: "shorebase Lamongan", cont20: 1800000, cont40: null },
+  { id: "loc_81", name: "Pamekasan", cont20: 3400000, cont40: null },
+  { id: "loc_82", name: "Campur Darat Tulungagung", cont20: 3400000, cont40: null },
+  { id: "loc_83", name: "Madiun", cont20: 3700000, cont40: null },
+  { id: "loc_84", name: "Haida Pasuruan", cont20: 1400000, cont40: null },
+  { id: "loc_85", name: "Mojokopek Kec Rembang Pasuruan", cont20: 1700000, cont40: null },
+  { id: "loc_86", name: "Greges", cont20: 750000, cont40: null },
+  { id: "loc_87", name: "JIIPE Gresik", cont20: 1200000, cont40: null },
+  { id: "loc_88", name: "Kebon Agung", cont20: 2500000, cont40: null },
+  { id: "loc_89", name: "Pakal Benowo (1.1m)", cont20: 1100000, cont40: null }
+];
+
+// ==========================================
+// 2. DOM SELECTORS
+// ==========================================
+const toDestination = document.getElementById('to');
+const containerTypeSelect = document.getElementById('containerType');
+const quantityInput = document.getElementById('quantity');
+const routeChip = document.getElementById('routeChip');
+const estimateBtn = document.getElementById('estimateBtn');
+const resetBtn = document.getElementById('reset');
+
+const destVal = document.getElementById('destVal');
+const specVal = document.getElementById('specVal');
+const unitRateVal = document.getElementById('unitRateVal');
+const totalVal = document.getElementById('totalVal');
+
+// ==========================================
+// 3. UTILITY & INITIALIZATION
+// ==========================================
+function formatIDR(amount) {
+  return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
+}
+
+function populateDestinations() {
+  toDestination.innerHTML = '';
+  TRUCKING_PRICELIST.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.id;
+    opt.textContent = item.name;
+    toDestination.appendChild(opt);
+  });
+}
+
+function updateRouteChip() {
+  const selectedObj = TRUCKING_PRICELIST.find(item => item.id === toDestination.value);
+  if (selectedObj) {
+    routeChip.textContent = `Surabaya → ${selectedObj.name}`;
+  }
+}
+
+// ==========================================
+// 4. RATE ENGINE
+// ==========================================
+function calculateEstimate() {
+  const selectedId = toDestination.value;
+  const item = TRUCKING_PRICELIST.find(i => i.id === selectedId);
+  const containerType = containerTypeSelect.value;
+  const qty = parseInt(quantityInput.value) || 1;
+
+  if (!item) return;
+
+  const unitRate = item[containerType];
+  const containerLabel = containerType === 'cont20' ? "20' Container" : "40' Container";
+
+  destVal.textContent = item.name;
+  specVal.textContent = `${qty} x ${containerLabel}`;
+
+  if (unitRate === null || unitRate === undefined) {
+    unitRateVal.textContent = "Rate N/A";
+    totalVal.textContent = "Quote Upon Request";
+  } else {
+    const total = unitRate * qty;
+    unitRateVal.textContent = formatIDR(unitRate);
+    totalVal.textContent = formatIDR(total);
+  }
+
+  updateRouteChip();
+}
+
+// ==========================================
+// 5. EVENT LISTENERS
+// ==========================================
+toDestination.addEventListener('change', updateRouteChip);
+estimateBtn.addEventListener('click', calculateEstimate);
+
+resetBtn.addEventListener('click', () => {
+  toDestination.selectedIndex = 0;
+  containerTypeSelect.value = 'cont20';
+  quantityInput.value = '1';
+  destVal.textContent = 'Aloha Sidoarjo';
+  specVal.textContent = "1 x 20' Container";
+  unitRateVal.textContent = '-';
+  totalVal.textContent = '-';
+  updateRouteChip();
+});
+
+populateDestinations();
+updateRouteChip();
+</script>
+</body>
+</html>
